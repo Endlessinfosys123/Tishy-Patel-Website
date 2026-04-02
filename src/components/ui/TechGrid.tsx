@@ -4,9 +4,17 @@ import React, { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export const TechGrid = () => {
+  const [mounted, setMounted] = React.useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 1000], [0, -100]);
+
+  if (!mounted) return null;
 
   return (
     <div 

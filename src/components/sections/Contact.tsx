@@ -35,6 +35,10 @@ export const Contact = () => {
   });
 
   const onSubmit = async (data: ContactForm) => {
+    if (!supabase) {
+      alert("Database connection is not configured. Please provide your Supabase Public Anon Key.");
+      return;
+    }
     setIsSubmitting(true);
     try {
       const { error } = await supabase
@@ -48,9 +52,20 @@ export const Contact = () => {
 
       if (error) throw error;
       setIsSuccess(true);
-    } catch (error) {
-      console.error("Error submitting contact form: ", error);
-      alert("Something went wrong. Please try again.");
+    } catch (error: any) {
+      // Improved robust logging
+      console.error("Submission Error Details:", {
+        message: error.message || "Unknown error",
+        code: error.code || "No code",
+        details: error.details || "No details",
+        hint: error.hint || "No hint",
+      });
+
+      if (error.code === "PGRST205") {
+        alert("CRITICAL ERROR: Database Table 'contacts' is missing.\n\nTo fix this:\n1. Open Supabase SQL Editor\n2. Run the CREATE TABLE script I sent you.\n\nUntil then, messages cannot be saved.");
+      } else {
+        alert(`Transmission Failure: ${error.message || "Something went wrong. Please check your Supabase connection."}`);
+      }
     } finally {
       setIsSubmitting(false);
     }
