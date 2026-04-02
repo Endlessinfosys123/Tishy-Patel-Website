@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF6B35;       /* Vibrant Orange */
+  --color-secondary: #7C3AED;     /* Electric Violet */
+  --color-accent-emerald: #10B981;/* Emerald Green */
+  --color-accent-amber: #F59E0B;  /* Amber Gold */
+  --color-accent-blue: #3B82F6;   /* Bright Blue */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-bg-main: #FFFFFF;
+  --color-bg-alt: #FFF8F0;
+  --color-bg-card: #F8FAFC;
+  
+  --font-heading: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-primary antialiased selection:bg-primary/20;
+    font-family: var(--font-body);
+    position: relative;
+  }
+
+  body::after {
+    content: "";
+    @apply fixed inset-0 z-[100] pointer-events-none opacity-[0.03] mix-blend-multiply;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-32 relative z-10;
+  }
+  
+  .glass-nav {
+    @apply bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50;
+  }
+
+  .premium-card {
+    @apply bg-bg-card border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2;
+  }
+
+  .btn-pill {
+    @apply rounded-full px-8 py-3 font-semibold transition-all duration-300 flex items-center justify-center gap-2 hover:scale-105 active:scale-95 shadow-lg active:shadow-md;
+  }
+
+  .btn-orange-gradient {
+    @apply bg-gradient-to-r from-primary to-orange-400 text-white shadow-primary/20 hover:shadow-primary/40;
+  }
+
+  .btn-violet-gradient {
+    @apply bg-gradient-to-r from-secondary to-violet-400 text-white shadow-secondary/20 hover:shadow-secondary/40;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  .decorative-blob {
+    @apply absolute blur-3xl opacity-20 pointer-events-none -z-10 animate-pulse;
+  }
+}
+
+/* Magnetic Interaction Utility */
+.magnetic-wrap {
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-alt;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full border-2 border-transparent bg-clip-content hover:bg-primary/50 transition-colors;
+}
